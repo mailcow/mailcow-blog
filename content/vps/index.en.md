@@ -7,8 +7,6 @@ toc: false
 wide: true
 ---
 
-{{< servercow-teaser >}}
-
 {{< admonition info >}}
 The servers listed below were selected based on our own experience or through explicit testing by the mailcow team.
 

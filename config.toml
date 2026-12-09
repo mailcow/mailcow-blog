@@ -85,7 +85,6 @@ capitalizeListTitles = false
       managed = "https://cp.servercow.de/product/managed-mailcow"
       support = "https://servercow.de/en/mailcow/#help"
       sal = "https://cp.servercow.de/product/mailcow-stay-awesome-lizenz-sal"
-      quote = "https://servercow.de/en/mailcow/mailcow-angebot/"
     [[languages.en.menu.main]]
       identifier = "news"
       name = "News"
@@ -111,14 +110,14 @@ capitalizeListTitles = false
       name = "managed mailcow"
       url = "https://cp.servercow.de/product/managed-mailcow"
       weight = 1
-      params = { group = "From the developers", icon = "server", description = "Your own mailcow server, run by the mailcow team" }
+      params = { group = "Services by the mailcow team", icon = "server", description = "Your own mailcow server, run by the mailcow team" }
     [[languages.en.menu.main]]
       identifier = "support"
       parent = "products"
       name = "Support packages"
       url = "https://servercow.de/en/mailcow/#help"
       weight = 2
-      params = { group = "From the developers", icon = "life-buoy", description = "Help directly from the developers" }
+      params = { group = "Services by the mailcow team", icon = "life-buoy", description = "Help directly from the developers" }
     [[languages.en.menu.main]]
       identifier = "support-1"
       parent = "support"
@@ -153,14 +152,14 @@ capitalizeListTitles = false
       name = "Dedicated Piler"
       url = "https://cp.servercow.de/product/dedicated-piler"
       weight = 3
-      params = { group = "From the developers", icon = "archive", description = "Your own Mailpiler as a mail archive" }
+      params = { group = "Services by the mailcow team", icon = "archive", description = "Your own Mailpiler as a mail archive" }
     [[languages.en.menu.main]]
       identifier = "backupcow"
       parent = "products"
       name = "BackupcowMX"
       url = "https://cp.servercow.de/product/backupcowmx"
       weight = 4
-      params = { group = "From the developers", icon = "mail-check", description = "Backup MX that accepts mail while your mailcow is down" }
+      params = { group = "Services by the mailcow team", icon = "mail-check", description = "Backup MX that accepts mail while your mailcow is down" }
     [[languages.en.menu.main]]
       identifier = "vps"
       parent = "products"
@@ -227,7 +226,6 @@ capitalizeListTitles = false
       managed = "https://cp.servercow.de/product/managed-mailcow"
       support = "https://servercow.de/mailcow/#help"
       sal = "https://cp.servercow.de/product/mailcow-stay-awesome-lizenz-sal"
-      quote = "https://servercow.de/mailcow/mailcow-angebot/"
     [[languages.de.menu.main]]
       identifier = "news"
       name = "Neuigkeiten"
@@ -253,14 +251,14 @@ capitalizeListTitles = false
       name = "managed mailcow"
       url = "https://cp.servercow.de/product/managed-mailcow"
       weight = 1
-      params = { group = "Von den Entwicklern", icon = "server", description = "Dein eigener mailcow-Server, betrieben vom mailcow-Team" }
+      params = { group = "Services vom mailcow-Team", icon = "server", description = "Dein eigener mailcow-Server, betrieben vom mailcow-Team" }
     [[languages.de.menu.main]]
       identifier = "support"
       parent = "products"
       name = "Support-Pakete"
       url = "https://servercow.de/mailcow/#help"
       weight = 2
-      params = { group = "Von den Entwicklern", icon = "life-buoy", description = "Hilfe direkt von den Entwicklern" }
+      params = { group = "Services vom mailcow-Team", icon = "life-buoy", description = "Hilfe direkt von den Entwicklern" }
     [[languages.de.menu.main]]
       identifier = "support-1"
       parent = "support"
@@ -295,14 +293,14 @@ capitalizeListTitles = false
       name = "Dedicated Piler"
       url = "https://cp.servercow.de/product/dedicated-piler"
       weight = 3
-      params = { group = "Von den Entwicklern", icon = "archive", description = "Dein eigener Mailpiler als E-Mail-Archiv" }
+      params = { group = "Services vom mailcow-Team", icon = "archive", description = "Dein eigener Mailpiler als E-Mail-Archiv" }
     [[languages.de.menu.main]]
       identifier = "backupcow"
       parent = "products"
       name = "BackupcowMX"
       url = "https://cp.servercow.de/product/backupcowmx"
       weight = 4
-      params = { group = "Von den Entwicklern", icon = "mail-check", description = "Backup-MX, der Mails annimmt, wenn deine mailcow ausfällt" }
+      params = { group = "Services vom mailcow-Team", icon = "mail-check", description = "Backup-MX, der Mails annimmt, wenn deine mailcow ausfällt" }
     [[languages.de.menu.main]]
       identifier = "vps"
       parent = "products"

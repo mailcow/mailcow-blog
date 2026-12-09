@@ -41,7 +41,7 @@
         {{ .Content }}
       </div>
 
-      {{- if $isRelease }}{{ partial "servercow-teaser.html" "release" }}{{ end }}
+      {{- if $isRelease }}{{ partial "servercow-teaser.html" . }}{{ end }}
 
       {{- with .GetTerms "tags" }}
       <div class="article-tags">
@@ -49,10 +49,6 @@
         {{ range . }}<a class="chip chip-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
       </div>
       {{- end }}
-
-      <div class="article-footer">
-        {{ with .File }}<a class="edit-link" href="{{ site.Params.repo }}/edit/master/content/{{ .Path }}" target="_blank" rel="noopener">{{ partial "icon.html" "pencil" }}{{ i18n "editOnGitHub" }}</a>{{ end }}
-      </div>
 
       {{- if $isPost }}
       <nav class="article-nav">

@@ -351,8 +351,6 @@ img { max-width: 100%; height: auto; }
 .article-toc a:hover, .article-toc a.active { color: var(--sc-brown); }
 :root[data-theme="dark"] .article-toc a:hover, :root[data-theme="dark"] .article-toc a.active { color: var(--sc-link); }
 .article-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 40px; color: var(--sc-muted); }
-.article-footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--sc-divider); font-size: .85rem; }
-.edit-link { display: inline-flex; align-items: center; gap: .4em; color: var(--sc-muted); }
 .article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
 .article-nav-link { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; color: var(--sc-ink); transition: box-shadow .15s; }
 .article-nav-link:hover { color: var(--sc-ink); box-shadow: var(--sc-shadow-hover); }
@@ -512,7 +510,7 @@ a.chip-version:hover { border-color: var(--sc-brown); color: var(--sc-brown); ba
 
 /* wide pages */
 .article-grid.no-toc.wide { max-width: var(--container); }
-.wide .prose > p, .wide .prose > .admonition { max-width: 860px; }
+.wide .prose > p { max-width: 860px; }
 
 /* verified VPS providers */
 .cc {
@@ -521,12 +519,6 @@ a.chip-version:hover { border-color: var(--sc-brown); color: var(--sc-brown); ba
   background: var(--sc-cap); border: 1px solid var(--sc-divider); color: var(--sc-muted);
 }
 .vps { margin: 2.2em 0 1em; }
-.vps-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 8px; }
-.vps-stat { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--sc-surface); box-shadow: var(--sc-shadow); border-top: 3px solid var(--sc-green); }
-.vps-stat-value { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 6px; font: 500 1.6rem/1 var(--sc-font-head); color: var(--sc-ink); background: var(--sc-green-soft); }
-.vps-stat-value .icon { width: 22px; height: 22px; color: var(--sc-green-ink); }
-.vps-stat-label { display: flex; flex-direction: column; font-weight: 500; font-size: .92rem; line-height: 1.35; }
-.vps-stat-label small { font-weight: 400; font-size: .8rem; color: var(--sc-muted); }
 .prose .vps-region h2, .prose .vps-compare h2 { display: flex; align-items: center; gap: .45em; }
 .prose .vps-region h2 .count { font: 500 .8rem var(--sc-font); color: var(--sc-muted); background: var(--sc-cap); border: 1px solid var(--sc-divider); padding: .05em .55em; }
 .prose .vps-compare h2 .icon { color: var(--sc-muted); }
@@ -568,11 +560,7 @@ a.chip-version:hover { border-color: var(--sc-brown); color: var(--sc-brown); ba
 .prose .table-scroll td a { font-weight: 500; text-decoration: none; }
 .table-scroll .vps-net { flex-direction: row; align-items: center; gap: 8px; }
 .vps-card:target { box-shadow: 0 0 0 2px var(--sc-brown), var(--sc-shadow-hover); }
-@media (max-width: 960px) {
-  .vps-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 640px) {
-  .vps-stats { grid-template-columns: minmax(0, 1fr); }
   .vps-grid { grid-template-columns: minmax(0, 1fr); }
 
 }
@@ -597,15 +585,11 @@ a.chip-version:hover { border-color: var(--sc-brown); color: var(--sc-brown); ba
 }
 .sc-teaser .sc-teaser-title { margin: 2px 0 8px; padding: 0; border: 0; font-size: 1.35rem; color: #fff; }
 .sc-teaser p { margin: 0 0 8px; color: var(--sc-dark-muted); font-size: .95rem; max-width: none; }
-.sc-teaser a:not(.btn) { color: var(--sc-green); text-decoration: underline; text-decoration-color: rgba(138, 214, 8, .4); text-underline-offset: 3px; }
 .sc-teaser .btn { text-decoration: none; }
 .sc-teaser .btn-green { color: #1d2a00; }
 .sc-teaser .btn-ghost-light { color: var(--sc-dark-ink); }
 .sc-teaser .sc-label { background: rgba(138, 214, 8, .16); color: var(--sc-green); margin-bottom: 6px; }
-.sc-teaser-sub { display: flex; gap: 8px; margin-top: 12px !important; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .88rem !important; }
-.sc-teaser-sub .icon { color: var(--sc-green); flex: none; margin-top: 3px; }
 .sc-teaser-actions { display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
-.wide .prose > .sc-teaser { max-width: none; }
 
 .support-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
