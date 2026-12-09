@@ -11,7 +11,7 @@ capitalizeListTitles = false
   pagerSize = 12
 
 [services.rss]
-  limit = 20
+  limit = 5
 
 [params]
   description = "The mailserver suite with the 'moo' – 🐮 + 🐋 = 💕 | Official project page and blog"

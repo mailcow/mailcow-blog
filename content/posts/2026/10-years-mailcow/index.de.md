@@ -1,6 +1,6 @@
 ---
 title: "🎂🐮 Happy Moothday: 10 Jahre mailcow"
-date: 2026-12-09T09:00:00+01:00
+date: 2026-12-09T11:00:00+01:00
 draft: false
 author: The Infrastructure Company GmbH
 description: "Am 9. Dezember 2016 ging der erste Commit von mailcow: dockerized online. Ein Blick zurück, das Jahr 2026 im Überblick, unser neuer Auftritt und was als Nächstes kommt."
