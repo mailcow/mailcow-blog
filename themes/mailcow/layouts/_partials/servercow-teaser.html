@@ -1,0 +1,11 @@
+<aside class="sc-teaser">
+  <div class="sc-teaser-main">
+    {{ partial "sc-label.html" . }}
+    <h2 class="sc-teaser-title">{{ i18n "teaserReleaseTitle" }}</h2>
+    <p>{{ i18n "teaserReleaseText" }}</p>
+  </div>
+  <div class="sc-teaser-actions">
+    <a class="btn btn-green" href="{{ site.Params.managed }}" target="_blank" rel="noopener">{{ i18n "managedCta" }}{{ partial "icon.html" "arrow-up-right" }}</a>
+    <a class="btn btn-ghost-light" href="{{ site.Params.support }}" target="_blank" rel="noopener">{{ i18n "supportPkgCta" }}</a>
+  </div>
+</aside>
