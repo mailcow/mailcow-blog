@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MTA-STS on mailcow: dockerized</title><link>https://mailcow.email/de/tags/mta-sts/</link><description>Recent content in MTA-STS on mailcow: dockerized</description><generator>Hugo</generator><language>de</language><lastBuildDate>Tue, 24 Nov 2026 17:30:58 +0100</lastBuildDate><atom:link href="https://mailcow.email/de/tags/mta-sts/index.xml" rel="self" type="application/rss+xml"/><item><title>🍂🐄 Mootember Update 2025 | MTA-STS Support, SOGo 5.12.3, Rspamd 3.12.1, and More - Revision A</title><link>https://mailcow.email/de/posts/2025/release-2025-09/</link><pubDate>Wed, 10 Sep 2025 11:30:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2025/release-2025-09/</guid><description>&lt;h1 id="2025-09c-revision-c-release-vom-07102025">2025-09c (Revision C Release vom 07.10.2025)&lt;/h1>&lt;h2 id="änderungen">Änderungen&lt;a class="anchor" href="#%c3%a4nderungen" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;ul>
+&lt;li>[SOGo][Web] SOGo URL Encryption support ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6758">PR #6758&lt;/a>&lt;/li>
+&lt;li>[Nginx] do not invert ENABLE_IPV6 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6762">PR #6762&lt;/a>&lt;/li>
+&lt;li>[Web] Remove Port from HTTP_HOST ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6760">PR #6760&lt;/a>&lt;/li>
+&lt;li>[Web] Allow wildcard subdomains for MTA-STS ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6759">PR #6759&lt;/a>&lt;/li>
+&lt;li>[Web] set cookie SameSite attribute to Lax ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6766">PR #6766&lt;/a>&lt;/li>
+&lt;li>[Web] Rename PHP Cookie to MCSESSID ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6767">PR #6767&lt;/a>&lt;/li>
+&lt;li>Update GitHub&amp;rsquo;s issue template ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6772">PR #6772&lt;/a>&lt;/li>
+&lt;li>Clearer message to install required tool, e.g. jq ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6764">PR #6764&lt;/a>&lt;/li>
+&lt;li>Make domain description field readonly when no ACL ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6789">PR #6789&lt;/a>&lt;/li>
+&lt;li>Show &amp;ldquo;Never&amp;rdquo; by default if no last-modified date saved ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6788">PR #6788&lt;/a>&lt;/li>
+&lt;li>Hide relayhosts when ACL does not allow ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6787">PR #6787&lt;/a>&lt;/li>
+&lt;li>Fix several SQL statements ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6786">PR #6786&lt;/a>&lt;/li>
+&lt;li>Fixed wrong footer escaping for certain characters ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6782">PR #6782&lt;/a>&lt;/li>
+&lt;li>Rename password fields for AppPasswords same way for consistency ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6781">PR #6781&lt;/a>&lt;/li>
+&lt;li>Fixed password complexity check for AppPasswords creation/edit ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6780">PR #6780&lt;/a>&lt;/li>
+&lt;li>Remove debug console.log calls ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6779">PR #6779&lt;/a>&lt;/li>
+&lt;li>Enable HTTPS redirect by default on new setups ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6777">PR #6777&lt;/a>&lt;/li>
+&lt;li>[Helpers] Fix cold-standby digits in compose project names and inclusion of docker-compose.override.yml ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6800">PR #6800&lt;/a>&lt;/li>
+&lt;li>Fix enabling of ipv6 when updating ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6791">PR #6791&lt;/a>&lt;/li>
+&lt;li>Update variable name for prometheus-exporter security token ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6776">PR #6776&lt;/a>&lt;/li>
+&lt;li>Fixed typo in lang de-de ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6765">PR #6765&lt;/a>&lt;/li>
+&lt;li>Fix typos in config by ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6792">PR #6792&lt;/a>&lt;/li>
+&lt;li>chore(deps): update actions/stale action to v10.1.0 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6806">PR #6806&lt;/a>&lt;/li>
+&lt;li>[Postfix] update postscreen_access.cidr ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6801">PR #6801&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6771">PR #6771&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6794">PR #6794&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6785">PR #6785&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6790">PR #6790&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6793">PR #6793&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6743">PR #6743&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6749">PR #6749&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h2 id="full-changelog">Full Changelog&lt;a class="anchor" href="#full-changelog" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;a href="https://github.com/mailcow/mailcow-dockerized/compare/2025-09b...2025-09c">https://github.com/mailcow/mailcow-dockerized/compare/2025-09b...2025-09c&lt;/a>&lt;/p></description></item></channel></rss>

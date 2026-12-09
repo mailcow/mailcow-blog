@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nginx on mailcow: dockerized</title><link>https://mailcow.email/tags/nginx/</link><description>Recent content in Nginx on mailcow: dockerized</description><generator>Hugo</generator><language>en</language><lastBuildDate>Tue, 24 Nov 2026 17:30:58 +0100</lastBuildDate><atom:link href="https://mailcow.email/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>🎃🐮 Mooctober 2026 | PHP 8.2.35, SOGo 5.12.12 &amp; Nginx 1.30.6</title><link>https://mailcow.email/posts/2026/release-2026-10/</link><pubDate>Wed, 21 Oct 2026 19:30:00 +0200</pubDate><guid>https://mailcow.email/posts/2026/release-2026-10/</guid><description>&lt;h2 id="2026-10-release-21st-october-2026">2026-10 (Release: 21st October 2026)&lt;a class="anchor" href="#2026-10-release-21st-october-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Moohoo everyone!&lt;/strong>&lt;/p>
+&lt;p>We&amp;rsquo;re happy to present the &lt;strong>2026-10 Update&lt;/strong>!
+This release bumps &lt;strong>PHP to 8.2.35&lt;/strong>, &lt;strong>SOGo to 5.12.12&lt;/strong> and &lt;strong>Nginx to 1.30.6&lt;/strong>, and all three updates fix security issues. On top of that, the web UI gets a refresh: &lt;strong>Bootstrap 5.3.8&lt;/strong>, a new &lt;strong>theme system&lt;/strong> including a &lt;strong>servercow theme&lt;/strong>, and color-coded login pages.&lt;/p>
+&lt;hr>
+&lt;p>&lt;strong>⚠️ Important Note:&lt;/strong>
+All three component updates are security releases:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>PHP 8.2.35&lt;/strong> is an out-of-band security release by the PHP project fixing two critical issues in the PHP core (CVSS 9.2). In addition, we disable &lt;code>session.upload_progress&lt;/code>, which mailcow does not use.&lt;/li>
+&lt;li>&lt;strong>SOGo 5.12.12&lt;/strong> fixes an IDOR (Insecure Direct Object Reference) vulnerability affecting all previous SOGo versions.&lt;/li>
+&lt;li>&lt;strong>Nginx 1.30.6&lt;/strong> fixes five vulnerabilities, including buffer overflows when using &lt;code>alias&lt;/code> with &lt;code>rewrite&lt;/code> and in script evaluation, and session forgery with TLS session tickets.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>We strongly recommend updating your mailcow instance to this version as soon as possible.&lt;/strong>&lt;/p></description></item><item><title>🏖️🐮 Mooly 2026 | Postfix 3.10.12, Rspamd 4.1.0 &amp; Nginx 1.30.3</title><link>https://mailcow.email/posts/2026/release-2026-07/</link><pubDate>Tue, 18 Aug 2026 09:00:00 +0200</pubDate><guid>https://mailcow.email/posts/2026/release-2026-07/</guid><description>&lt;h2 id="2026-07b-release-18th-august-2026">2026-07b (Release: 18th August 2026)&lt;a class="anchor" href="#2026-07b-release-18th-august-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>This revision update bumps &lt;strong>Redis to 7.4.10&lt;/strong>, &lt;strong>SOGo to 5.12.10&lt;/strong> and &lt;strong>ClamAV to 1.4.6&lt;/strong>, addressing multiple security issues in these components. It also ships some &lt;strong>minor hardening across the web UI and Nginx&lt;/strong> as well as a few smaller fixes.&lt;/p>
+&lt;p>&lt;strong>We strongly recommend updating your mailcow instance to this version.&lt;/strong>&lt;/p>
+&lt;h3 id="updates--security">Updates &amp;amp; Security&lt;a class="anchor" href="#updates--security" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Redis] Update to 7.4.10 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7425">PR #7425&lt;/a>&lt;/li>
+&lt;li>[SOGo] Update to 5.12.10 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7422">PR #7422&lt;/a>&lt;/li>
+&lt;li>[Clamd] Update to 1.4.6 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7415">PR #7415&lt;/a>&lt;/li>
+&lt;li>[Web] Minor hardening across web UI and nginx by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7426">PR #7426&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="bug-fixes">Bug Fixes&lt;a class="anchor" href="#bug-fixes" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Dovecot] Remove legacy DeltaChat auto-filing sieve rule by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7423">PR #7423&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="updates">Updates&lt;a class="anchor" href="#updates" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Postfix] update postscreen_access.cidr by @milkmaker ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7394">PR #7394&lt;/a>&lt;/li>
+&lt;li>update README.md sponsors by @MaximalBenedikt ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7392">PR #7392&lt;/a>&lt;/li>
+&lt;li>update README.md sponsors by @MaximalBenedikt ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7393">PR #7393&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate by @milkmaker ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7400">PR #7400&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="new-contributors">New Contributors&lt;a class="anchor" href="#new-contributors" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>@MaximalBenedikt made their first contribution ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7392">PR #7392&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="full-changelog">Full Changelog&lt;a class="anchor" href="#full-changelog" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>&lt;a href="https://github.com/mailcow/mailcow-dockerized/compare/2026-07a...2026-07b">https://github.com/mailcow/mailcow-dockerized/compare/2026-07a&amp;hellip;2026-07b&lt;/a>&lt;/p></description></item></channel></rss>

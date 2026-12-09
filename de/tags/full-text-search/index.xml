@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Full-text search on mailcow: dockerized</title><link>https://mailcow.email/de/tags/full-text-search/</link><description>Recent content in Full-text search on mailcow: dockerized</description><generator>Hugo</generator><language>de</language><lastBuildDate>Tue, 24 Nov 2026 17:30:58 +0100</lastBuildDate><atom:link href="https://mailcow.email/de/tags/full-text-search/index.xml" rel="self" type="application/rss+xml"/><item><title>⚡🐄 Janmuhary 2025 Update | Das Update was die Volltextsuche ändert (und Nextcloud rauswirft)</title><link>https://mailcow.email/de/posts/2025/release-2025-01/</link><pubDate>Tue, 04 Feb 2025 14:40:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2025/release-2025-01/</guid><description>&lt;h2 id="2025-01a-release-vom-04022025">2025-01a (Release vom 04.02.2025)&lt;a class="anchor" href="#2025-01a-release-vom-04022025" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Nginx Korrekturen&lt;/strong>&lt;/p>
+&lt;ul>
+&lt;li>
+&lt;p>Fixes &amp;ldquo;invalid password&amp;rdquo; triggering when opening &lt;code>/rspamd&lt;/code> &lt;a href="https://github.com/mailcow/mailcow-dockerized/issues/6275">Issue #6275&lt;/a>&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Invert SKIP container condition for SOGo and Rspamd &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6291/commits/97890b71f1f328fe3c9a101a6eece7e3bdb954e6">commit 97890b71f1f328fe3c9a101a6eece7e3bdb954e6&lt;/a>&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Add environment variable to enable redirection of HTTP Connections to HTTPS (see &lt;a href="https://docs.mailcow.email/manual-guides/u_e-80_to_443/">docs&lt;/a>) &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6291/commits/e645f931dc04c8b8754927d90275a2e77a03931d">commit e645f931dc04c8b8754927d90275a2e77a03931d&lt;/a>&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>Use separate Vhosts for additional server names &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6290">PR #6290&lt;/a>&lt;/p>
+&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>Sicherheitsupdate&lt;/strong>&lt;/p>
+&lt;p>Dieses Update enthält einen Sicherheitsfix für die Passwort-Zurücksetzen Funktion. Um diese Schwachstelle auszunutzen, muss die Passwort-Zurücksetzen Funktion von Admins aktiviert sein, und das Opfer muss eine konfigurierte E-Mail Adresse für das Zurücksetzen des Passworts haben. Zudem muss der Angreifer gültige E-Mail Adressen kennen und ist auf bestimmte Nutzerinteraktionen angewiesen.
+Eine CVE wird nächste Woche veröffentlicht und kann dann hier eingesehen werden: &lt;a href="https://github.com/mailcow/mailcow-dockerized/security/advisories?state=published">Security Advisories&lt;/a>.&lt;/p></description></item><item><title>🌙🐄 Mooni Update 2024 | Flatcurve Update Phase 1 - Revision C</title><link>https://mailcow.email/de/posts/2024/release-2024-06/</link><pubDate>Thu, 27 Jun 2024 09:30:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2024/release-2024-06/</guid><description>&lt;h2 id="2024-06c-release-vom-12072024">2024-06c (Release vom 12.07.2024)&lt;a class="anchor" href="#2024-06c-release-vom-12072024" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;ul>
+&lt;li>Wir haben und nach einigem hin und her (sorry dafür&amp;hellip;) nun doch dazu entschieden, den betroffenen PHP Container auf einer Version die lauffähig (ja die gab es :D) war zu belassen, so lange bis wir nach tieferen Tests bestätigen können, dass es mit einem gepatchten Alpine endlich funktioniert&amp;hellip; solange bleibt der Container zunächst &amp;ldquo;freezed&amp;rdquo;. Der neue Container sorgte bei allen Roundcube usern dazu, dass besagtes nicht mehr funktionierte. Schuld waren hier die Berechtigungen. Da wir nicht ausschließen können, dass nicht noch mehr dadurch bei Third Party Apps kaputt gehen könnte haben wir die Version schließlich zurückgenommen.&lt;/li>
+&lt;li>Wir haben einen Fehler in der UI gelöst, welcher das Versions Modal nicht mehr korrekt geöffnet hat. Es wurde zwar geöffnet allerdings wurde man auch direkt zur Release Seite weitergeleitet, was damit besagtes Modal unnötig macht&amp;hellip;&lt;/li>
+&lt;/ul>
+&lt;h2 id="2024-06b-release-vom-12072024">2024-06b (Release vom 12.07.2024)&lt;a class="anchor" href="#2024-06b-release-vom-12072024" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;ul>
+&lt;li>Regulärer Ausdruck im Backup/Restore Skript verbessert, sollte nun Zahlen wie 10, 20 usw. unterstützen.&lt;/li>
+&lt;li>Der PHP Container wurde auf Basis von Debian 12 gebaut. Dies (sollte, bitte&amp;hellip; der Bug ist echt nervig&amp;hellip;) endlich die Probleme die einige von euch hatten bzgl. Blanker mailcow UI oder fehlerhaften Container Werten innerhalb der Ui (etc.) beheben. Wir sind aber nach wie vor dran, das Problem im Alpine Container zu identifizieren, damit wir langfristig wieder die Alpine Basis nutzen können (Aufgrund der kleineren Container Größe).&lt;/li>
+&lt;li>In der Web UI wurde die WIP Warnung für die ARM64 Versionen entfernt. Ist mittlerweile (eigentlich schon von Anfang an&amp;hellip;) stabil! Danke an alle, die das nutzen!&lt;/li>
+&lt;li>Postfix&amp;rsquo;s Postcreen Access List wurde aktualisiert auf Stand 1. Juli 2024.&lt;/li>
+&lt;/ul>
+&lt;h2 id="2024-06a-release-vom-27062024">2024-06a (Release vom 27.06.2024)&lt;a class="anchor" href="#2024-06a-release-vom-27062024" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;ul>
+&lt;li>Rollback der kaputten Übersetzungen&lt;/li>
+&lt;li>Fehlerhafter cURL Request innerhalb des PHP-FPM Containers behoben, erzeugt durch einen c-ares Fehler im Container&lt;/li>
+&lt;/ul>
+&lt;h2 id="2024-06-release-vom-27062024">2024-06 (Release vom 27.06.2024)&lt;a class="anchor" href="#2024-06-release-vom-27062024" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Moohoo&lt;/strong> alle zusammen!&lt;/p>
+&lt;p>Nach unserem &lt;a href="https://mailcow.email/de/posts/2024/development-change/">Statement&lt;/a> ist es mal wieder Zeit, euch ein Update zu bescheren.&lt;/p>
+&lt;p>Diesmal auch mit ein paar zusätzlichen Informationen:&lt;/p>
+&lt;h3 id="-kritische-änderungen">⚠️ Kritische Änderungen&lt;a class="anchor" href="#-kritische-%c3%a4nderungen" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;h4 id="postfix-tls-11-tls-10-wegfall">Postfix TLS 1.1, TLS 1.0 Wegfall&lt;a class="anchor" href="#postfix-tls-11-tls-10-wegfall" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h4>&lt;p>Im Zuge des 2024-06 Updates wurde Postfix auf 3.7.10 und Debian 12 aktualisiert. Zeitgleich wird mit diesem Update eine Kommunikation zwischen den SMTP-Servern auf mindestens TLS Version 1.2 vorausgesetzt.
+Damit schaffen wir die älteren TLS-Versionen 1.0 und 1.1 als Verschlüsselungsversion ab.&lt;/p></description></item></channel></rss>

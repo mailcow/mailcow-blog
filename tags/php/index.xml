@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>PHP on mailcow: dockerized</title><link>https://mailcow.email/tags/php/</link><description>Recent content in PHP on mailcow: dockerized</description><generator>Hugo</generator><language>en</language><lastBuildDate>Tue, 24 Nov 2026 17:30:58 +0100</lastBuildDate><atom:link href="https://mailcow.email/tags/php/index.xml" rel="self" type="application/rss+xml"/><item><title>🎃🐮 Mooctober 2026 | PHP 8.2.35, SOGo 5.12.12 &amp; Nginx 1.30.6</title><link>https://mailcow.email/posts/2026/release-2026-10/</link><pubDate>Wed, 21 Oct 2026 19:30:00 +0200</pubDate><guid>https://mailcow.email/posts/2026/release-2026-10/</guid><description>&lt;h2 id="2026-10-release-21st-october-2026">2026-10 (Release: 21st October 2026)&lt;a class="anchor" href="#2026-10-release-21st-october-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Moohoo everyone!&lt;/strong>&lt;/p>
+&lt;p>We&amp;rsquo;re happy to present the &lt;strong>2026-10 Update&lt;/strong>!
+This release bumps &lt;strong>PHP to 8.2.35&lt;/strong>, &lt;strong>SOGo to 5.12.12&lt;/strong> and &lt;strong>Nginx to 1.30.6&lt;/strong>, and all three updates fix security issues. On top of that, the web UI gets a refresh: &lt;strong>Bootstrap 5.3.8&lt;/strong>, a new &lt;strong>theme system&lt;/strong> including a &lt;strong>servercow theme&lt;/strong>, and color-coded login pages.&lt;/p>
+&lt;hr>
+&lt;p>&lt;strong>⚠️ Important Note:&lt;/strong>
+All three component updates are security releases:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>PHP 8.2.35&lt;/strong> is an out-of-band security release by the PHP project fixing two critical issues in the PHP core (CVSS 9.2). In addition, we disable &lt;code>session.upload_progress&lt;/code>, which mailcow does not use.&lt;/li>
+&lt;li>&lt;strong>SOGo 5.12.12&lt;/strong> fixes an IDOR (Insecure Direct Object Reference) vulnerability affecting all previous SOGo versions.&lt;/li>
+&lt;li>&lt;strong>Nginx 1.30.6&lt;/strong> fixes five vulnerabilities, including buffer overflows when using &lt;code>alias&lt;/code> with &lt;code>rewrite&lt;/code> and in script evaluation, and session forgery with TLS session tickets.&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>We strongly recommend updating your mailcow instance to this version as soon as possible.&lt;/strong>&lt;/p></description></item><item><title>🚚🐄 Moovember Update 2022 - Sogo 5.8.0, Rspamd 3.4.0 and PHP 8.1 Update | Revision B</title><link>https://mailcow.email/posts/2022/release-2022-11a/</link><pubDate>Mon, 12 Dec 2022 09:30:10 +0200</pubDate><guid>https://mailcow.email/posts/2022/release-2022-11a/</guid><description>&lt;p>&lt;strong>Moohoo everyone!&lt;/strong>&lt;/p>
+&lt;p>Due to the &lt;del>2022-11a&lt;/del> 2022-11b update, here are the changelogs of the &lt;del>2022-11a&lt;/del> 2022-11b update and the changes of the major version (2022-11).&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;em>We´ve released 2022-11b already!&lt;/em>&lt;/p>&lt;/blockquote></description></item></channel></rss>

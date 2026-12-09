@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rspamd on mailcow: dockerized</title><link>https://mailcow.email/de/tags/rspamd/</link><description>Recent content in Rspamd on mailcow: dockerized</description><generator>Hugo</generator><language>de</language><lastBuildDate>Tue, 24 Nov 2026 17:30:58 +0100</lastBuildDate><atom:link href="https://mailcow.email/de/tags/rspamd/index.xml" rel="self" type="application/rss+xml"/><item><title>🏖️🐮 Mooly 2026 | Postfix 3.10.12, Rspamd 4.1.0 &amp; Nginx 1.30.3</title><link>https://mailcow.email/de/posts/2026/release-2026-07/</link><pubDate>Tue, 18 Aug 2026 09:00:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2026/release-2026-07/</guid><description>&lt;h2 id="2026-07b-veröffentlichung-18-august-2026">2026-07b (Veröffentlichung: 18. August 2026)&lt;a class="anchor" href="#2026-07b-ver%c3%b6ffentlichung-18-august-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>Dieses Revisions-Update aktualisiert &lt;strong>Redis auf 7.4.10&lt;/strong>, &lt;strong>SOGo auf 5.12.10&lt;/strong> und &lt;strong>ClamAV auf 1.4.6&lt;/strong> und behebt damit mehrere sicherheitsrelevante Probleme in diesen Komponenten. Außerdem enthält es &lt;strong>kleinere Härtungen an der Web-UI und an Nginx&lt;/strong> sowie ein paar kleinere Fixes.&lt;/p>
+&lt;p>&lt;strong>Wir empfehlen dringend, eure mailcow-Installation auf diese Version zu aktualisieren.&lt;/strong>&lt;/p>
+&lt;h3 id="updates--security">Updates &amp;amp; Security&lt;a class="anchor" href="#updates--security" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Redis] Update to 7.4.10 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7425">PR #7425&lt;/a>&lt;/li>
+&lt;li>[SOGo] Update to 5.12.10 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7422">PR #7422&lt;/a>&lt;/li>
+&lt;li>[Clamd] Update to 1.4.6 by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7415">PR #7415&lt;/a>&lt;/li>
+&lt;li>[Web] Minor hardening across web UI and nginx by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7426">PR #7426&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="bug-fixes">Bug Fixes&lt;a class="anchor" href="#bug-fixes" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Dovecot] Remove legacy DeltaChat auto-filing sieve rule by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7423">PR #7423&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="updates">Updates&lt;a class="anchor" href="#updates" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[Postfix] update postscreen_access.cidr by @milkmaker ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7394">PR #7394&lt;/a>&lt;/li>
+&lt;li>update README.md sponsors by @MaximalBenedikt ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7392">PR #7392&lt;/a>&lt;/li>
+&lt;li>update README.md sponsors by @MaximalBenedikt ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7393">PR #7393&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate by @milkmaker ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7400">PR #7400&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="new-contributors">New Contributors&lt;a class="anchor" href="#new-contributors" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>@MaximalBenedikt made their first contribution ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7392">PR #7392&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="full-changelog">Full Changelog&lt;a class="anchor" href="#full-changelog" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>&lt;a href="https://github.com/mailcow/mailcow-dockerized/compare/2026-07a...2026-07b">https://github.com/mailcow/mailcow-dockerized/compare/2026-07a&amp;hellip;2026-07b&lt;/a>&lt;/p></description></item><item><title>🍀🐮 Moorch 2026 | forced 2FA, DNS-01, SOGo &amp; Rspamd Updates - Revision B</title><link>https://mailcow.email/de/posts/2026/release-2026-03/</link><pubDate>Tue, 10 Mar 2026 08:00:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2026/release-2026-03/</guid><description>&lt;h2 id="2026-03b-veröffentlichung-31-märz-2026">2026-03b (Veröffentlichung: 31. März 2026)&lt;a class="anchor" href="#2026-03b-ver%c3%b6ffentlichung-31-m%c3%a4rz-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;h3 id="behobene-probleme">Behobene Probleme&lt;a class="anchor" href="#behobene-probleme" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>Dieses wichtige Update behebt mehrere sicherheitsrelevante Probleme. &lt;strong>Wir empfehlen dringend, auf diese Version zu aktualisieren.&lt;/strong>&lt;/p>
+&lt;p>&lt;strong>Wichtiger Hinweis:&lt;/strong> Die zugehörigen CVE-Identifikatoren werden zu einem späteren Zeitpunkt separat veröffentlicht.&lt;/p>
+&lt;ul>
+&lt;li>[Web][Dovecot] Improve input validation and escaping by @FreddleSpl0it ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/7173">PR #7173&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;p>Wie immer könnt ihr das vollständige Changelog auf GitHub einsehen: &lt;a href="https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-03b">2026-03b Release&lt;/a>&lt;/p>
+&lt;hr>
+&lt;h2 id="2026-03a-veröffentlichung-13-märz-2026">2026-03a (Veröffentlichung: 13. März 2026)&lt;a class="anchor" href="#2026-03a-ver%c3%b6ffentlichung-13-m%c3%a4rz-2026" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;h3 id="behobene-probleme-und-verbesserungen">Behobene Probleme und Verbesserungen&lt;a class="anchor" href="#behobene-probleme-und-verbesserungen" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>Dieses kleine Update behebt Probleme im Zusammenhang mit LDAP- und Keycloak-Authentifizierung sowie Fehler mit dem neuen ACME DNS-01-Challenge-Feature.&lt;/p></description></item><item><title>🎃🐄 Mooctober 2025 Update | Rspamd 3.13.2 and Redis Security Update</title><link>https://mailcow.email/de/posts/2025/release-2025-10/</link><pubDate>Wed, 15 Oct 2025 08:55:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2025/release-2025-10/</guid><description>&lt;h2 id="2025-10a-release-vom-24102025">2025-10a (Release vom 24.10.2025)&lt;a class="anchor" href="#2025-10a-release-vom-24102025" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Moohoo, schon wieder! 🐮&lt;/strong>&lt;/p>
+&lt;p>Wir sind zurück mit einem kleinen Revisions-Update — Version 2025-10a!&lt;/p>
+&lt;h3 id="whats-changed">What&amp;rsquo;s Changed&lt;a class="anchor" href="#whats-changed" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;ul>
+&lt;li>[PHP] Disable PHP &lt;code>opcache.jit&lt;/code> ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6847">PR #6847&lt;/a>&lt;/li>
+&lt;li>[Translations] Add Vietnamese language ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6854">PR #6854&lt;/a>&lt;/li>
+&lt;li>[Translations] Update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6861">PR #6861&lt;/a>&lt;/li>
+&lt;li>[DevOps] Update &lt;code>devops-infra/action-pull-request&lt;/code> to v1 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6840">PR #6840&lt;/a>&lt;/li>
+&lt;li>[DevOps] Update &lt;code>devops-infra/action-pull-request&lt;/code> to v1.0.2 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6850">PR #6850&lt;/a>&lt;/li>
+&lt;li>[Base Image] Update Alpine Docker tag to v3.22 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6417">PR #6417&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h3 id="full-changelog">Full Changelog&lt;a class="anchor" href="#full-changelog" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>&lt;a href="https://github.com/mailcow/mailcow-dockerized/compare/2025-10...2025-10a">https://github.com/mailcow/mailcow-dockerized/compare/2025-10&amp;hellip;2025-10a&lt;/a>&lt;/p>
+&lt;hr>
+&lt;h2 id="2025-10-release-vom-15102025">2025-10 (Release vom 15.10.2025)&lt;a class="anchor" href="#2025-10-release-vom-15102025" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;strong>Moohoo zusammen!&lt;/strong>&lt;/p></description></item><item><title>🍂🐄 Mootember Update 2025 | MTA-STS Support, SOGo 5.12.3, Rspamd 3.12.1, and More - Revision A</title><link>https://mailcow.email/de/posts/2025/release-2025-09/</link><pubDate>Wed, 10 Sep 2025 11:30:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2025/release-2025-09/</guid><description>&lt;h1 id="2025-09c-revision-c-release-vom-07102025">2025-09c (Revision C Release vom 07.10.2025)&lt;/h1>&lt;h2 id="änderungen">Änderungen&lt;a class="anchor" href="#%c3%a4nderungen" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;ul>
+&lt;li>[SOGo][Web] SOGo URL Encryption support ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6758">PR #6758&lt;/a>&lt;/li>
+&lt;li>[Nginx] do not invert ENABLE_IPV6 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6762">PR #6762&lt;/a>&lt;/li>
+&lt;li>[Web] Remove Port from HTTP_HOST ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6760">PR #6760&lt;/a>&lt;/li>
+&lt;li>[Web] Allow wildcard subdomains for MTA-STS ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6759">PR #6759&lt;/a>&lt;/li>
+&lt;li>[Web] set cookie SameSite attribute to Lax ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6766">PR #6766&lt;/a>&lt;/li>
+&lt;li>[Web] Rename PHP Cookie to MCSESSID ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6767">PR #6767&lt;/a>&lt;/li>
+&lt;li>Update GitHub&amp;rsquo;s issue template ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6772">PR #6772&lt;/a>&lt;/li>
+&lt;li>Clearer message to install required tool, e.g. jq ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6764">PR #6764&lt;/a>&lt;/li>
+&lt;li>Make domain description field readonly when no ACL ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6789">PR #6789&lt;/a>&lt;/li>
+&lt;li>Show &amp;ldquo;Never&amp;rdquo; by default if no last-modified date saved ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6788">PR #6788&lt;/a>&lt;/li>
+&lt;li>Hide relayhosts when ACL does not allow ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6787">PR #6787&lt;/a>&lt;/li>
+&lt;li>Fix several SQL statements ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6786">PR #6786&lt;/a>&lt;/li>
+&lt;li>Fixed wrong footer escaping for certain characters ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6782">PR #6782&lt;/a>&lt;/li>
+&lt;li>Rename password fields for AppPasswords same way for consistency ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6781">PR #6781&lt;/a>&lt;/li>
+&lt;li>Fixed password complexity check for AppPasswords creation/edit ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6780">PR #6780&lt;/a>&lt;/li>
+&lt;li>Remove debug console.log calls ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6779">PR #6779&lt;/a>&lt;/li>
+&lt;li>Enable HTTPS redirect by default on new setups ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6777">PR #6777&lt;/a>&lt;/li>
+&lt;li>[Helpers] Fix cold-standby digits in compose project names and inclusion of docker-compose.override.yml ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6800">PR #6800&lt;/a>&lt;/li>
+&lt;li>Fix enabling of ipv6 when updating ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6791">PR #6791&lt;/a>&lt;/li>
+&lt;li>Update variable name for prometheus-exporter security token ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6776">PR #6776&lt;/a>&lt;/li>
+&lt;li>Fixed typo in lang de-de ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6765">PR #6765&lt;/a>&lt;/li>
+&lt;li>Fix typos in config by ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6792">PR #6792&lt;/a>&lt;/li>
+&lt;li>chore(deps): update actions/stale action to v10.1.0 ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6806">PR #6806&lt;/a>&lt;/li>
+&lt;li>[Postfix] update postscreen_access.cidr ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6801">PR #6801&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6771">PR #6771&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6794">PR #6794&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6785">PR #6785&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6790">PR #6790&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6793">PR #6793&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6743">PR #6743&lt;/a>&lt;/li>
+&lt;li>Translations update from Weblate ➡️ &lt;a href="https://github.com/mailcow/mailcow-dockerized/pull/6749">PR #6749&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h2 id="full-changelog">Full Changelog&lt;a class="anchor" href="#full-changelog" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h2>&lt;p>&lt;a href="https://github.com/mailcow/mailcow-dockerized/compare/2025-09b...2025-09c">https://github.com/mailcow/mailcow-dockerized/compare/2025-09b...2025-09c&lt;/a>&lt;/p></description></item><item><title>🐥🐄 Febmooary 2025 Update | Rspamd and MariaDB Update</title><link>https://mailcow.email/de/posts/2025/release-2025-02/</link><pubDate>Thu, 27 Feb 2025 13:20:00 +0200</pubDate><guid>https://mailcow.email/de/posts/2025/release-2025-02/</guid><description>&lt;p>&lt;strong>Moohoo zusammen!&lt;/strong>&lt;/p>
+&lt;p>Es ist wieder Zeit für ein Update.&lt;/p>
+&lt;p>Dieses Mal haben wir &lt;strong>Rspamd auf 3.11-2 aktualisiert&lt;/strong>, &lt;strong>MariaDB auf 10.11 angehoben&lt;/strong> und &lt;strong>unsere Docker-Images von Docker Hub nach GitHub verschoben&lt;/strong>.&lt;br>
+Kein großes Ding, aber ein paar wichtige Änderungen.&lt;/p>
+&lt;h3 id="wichtiger-fix-dovecot--netfilter">Wichtiger Fix: Dovecot &amp;amp; Netfilter&lt;a class="anchor" href="#wichtiger-fix-dovecot--netfilter" aria-hidden="true" tabindex="-1">#&lt;/a>&lt;/h3>&lt;p>Bisher erlaubte Dovecot mehrere fehlgeschlagene Anmeldeversuche innerhalb einer einzigen Sitzung, ohne dass Netfilter dies korrekt erkannte. Dieses Problem wurde nun behoben.&lt;/p>
+&lt;p>📌 &lt;strong>Aktion erforderlich:&lt;/strong> Admins sollten die &lt;strong>Fail2Ban-Regex-Filter zurücksetzen&lt;/strong>:&lt;br>
+&lt;em>System → Konfiguration → Optionen → Fail2Ban-Parameter → Regex-Filter erweitern → „Auf Standard zurücksetzen“ klicken&lt;/em>&lt;/p></description></item></channel></rss>
