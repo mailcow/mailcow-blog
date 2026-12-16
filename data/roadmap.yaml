@@ -2,32 +2,24 @@
 # status: planned | progress | nightly | released
 # release, issue, pr, docs and area (released items) are optional
 
-updated: "2026-11-24"
+updated: "2026-12-16"
 
 items:
-  - status: planned
+  - status: progress
     title: { en: Dovecot 2.4, de: Dovecot 2.4 }
     description:
       en: Move the IMAP and POP3 server to Dovecot 2.4.
       de: Umstieg des IMAP- und POP3-Servers auf Dovecot 2.4.
   - status: progress
-    release: "2026-12"
-    title: { en: PHP 8.5, de: PHP 8.5 }
+    title: { en: Post-quantum TLS for mail, de: Post-Quanten-TLS für Mail }
     description:
-      en: The web interface moves to PHP 8.5.
-      de: Die Weboberfläche wechselt auf PHP 8.5.
+      en: Hybrid post-quantum key exchange (X25519MLKEM768) for SMTP, IMAP and POP3, as nginx already does for HTTPS.
+      de: Hybrider Post-Quanten-Schlüsselaustausch (X25519MLKEM768) für SMTP, IMAP und POP3, wie bei nginx für HTTPS schon jetzt.
   - status: planned
     title: { en: MariaDB 11, de: MariaDB 11 }
     description:
       en: Update the bundled database to MariaDB 11.
       de: Update der mitgelieferten Datenbank auf MariaDB 11.
-  - status: progress
-    release: "2026-12"
-    title: { en: ECDSA certificates, de: ECDSA-Zertifikate }
-    description:
-      en: ECDSA certificates alongside RSA for smaller handshakes and modern clients.
-      de: ECDSA-Zertifikate zusätzlich zu RSA für kleinere Handshakes und moderne Clients.
-    issue: 2426
 
   - status: nightly
     title: { en: Granular backups with restic snapshots, de: Granulare Backups mit restic-Snapshots }
@@ -45,7 +37,7 @@ items:
       en: Journal every incoming and outgoing message to an external archive such as Piler.
       de: Alle ein- und ausgehenden Mails per Journal an ein externes Archiv wie Piler übergeben.
 
-  - status: planned
+  - status: progress
     title: { en: External database, de: Externe Datenbank anbindbar }
     description:
       en: Use an existing MariaDB or MySQL server instead of the bundled container.
@@ -55,7 +47,7 @@ items:
     description:
       en: Connect an existing ClamAV instead of the bundled one.
       de: Einen vorhandenen ClamAV statt des mitgelieferten anbinden.
-  - status: planned
+  - status: progress
     title: { en: Compose profiles instead of SKIP_*, de: Compose-Profiles statt SKIP_* }
     description:
       en: Docker Compose profiles replace the SKIP_* switches in mailcow.conf.
@@ -83,13 +75,32 @@ items:
       en: Who may send where and receive from where, per mailbox, group or domain with allow and block lists.
       de: Wer darf wohin senden und von wo empfangen, pro Postfach, Gruppe oder Domain mit Erlaubt- und Sperrlisten.
 
-  - status: planned
+  - status: progress
     title: { en: Cluster with shared FS (Commercial Feature), de: Cluster mit Shared FS (kommerzielles Feature) }
     description:
       en: Several nodes instead of a single machine.
       de: Mehrere Knoten statt einer Maschine.
 
   # Recently released
+  - status: released
+    area: ACME
+    release: "2026-12"
+    title:
+      en: ACME settings & ECDSA certificates
+      de: ACME-Einstellungen & ECDSA-Zertifikate
+    description:
+      en: Certificates and own ACME services in the UI; new installations use ECDSA, updates keep their key type.
+      de: Zertifikate und eigene ACME-Dienste in der UI; neue Installationen nutzen ECDSA, Updates behalten ihren Schlüsseltyp.
+    issue: 2426
+    pr: 7764
+  - status: released
+    area: PHP
+    release: "2026-12"
+    title: { en: PHP 8.5, de: PHP 8.5 }
+    description:
+      en: The web interface and the API run on PHP 8.5.
+      de: Weboberfläche und API laufen mit PHP 8.5.
+    pr: 7702
   - status: released
     area: Web
     release: "2026-11"
