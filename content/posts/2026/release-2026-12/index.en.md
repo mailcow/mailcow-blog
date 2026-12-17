@@ -1,6 +1,6 @@
 ---
 title: "🎄🐮 Moocember 2026 | Feature & Security Update: PHP 8.5, ECDSA Certificates & Rspamd 4.3.2"
-date: 2026-12-16T18:00:00+01:00
+date: 2026-12-17T17:16:00+01:00
 draft: false
 
 author: The Infrastructure Company GmbH
@@ -8,11 +8,31 @@ toc: true
 
 license: ""
 
-description: "PHP 8.5, ACME settings in the UI with ECDSA certificates, Rspamd 4.3.2 and security fixes in mailcow, SOGo, Nginx and Unbound. Please update soon."
-keywords: ["mailcow", "2026-12", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.14"]
+description: "2026-12a brings PHP 8.5.14. 2026-12: PHP 8.5, ACME settings in the UI with ECDSA certificates, Rspamd 4.3.2 and security fixes in mailcow, SOGo, Nginx and Unbound."
+keywords: ["mailcow", "2026-12a", "2026-12", "PHP 8.5.14", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.14"]
 
 tags: ["Security", "Major", "PHP", "Rspamd", "SOGo", "Nginx", "Unbound"]
 categories: ["Updates"]
+
+---
+
+## 2026-12a (Release: 17th December 2026)
+
+This revision update brings **PHP 8.5.14**, which fixes several **security issues** in PHP. The issues rated critical don't affect mailcow in its default configuration (they need Apache mod_php, the OPcache JIT, the gb18030 database charset or `mail()` with extra parameters), but **we recommend updating soon**. It also fixes a blank page after logging in with Yubico OTP.
+
+<!--more-->
+
+### Updates & Security
+
+* [PHP] Update to 8.5.14 by @FreddleSpl0it ➡️ [PR #7801](https://github.com/mailcow/mailcow-dockerized/pull/7801)
+* [Docs] Security reports via GitHub, rework README by @FreddleSpl0it ➡️ [PR #7797](https://github.com/mailcow/mailcow-dockerized/pull/7797)
+
+### Bug Fixes
+
+* [Web] Fix blank page after Yubico OTP login on PHP 8.5 by @FreddleSpl0it ➡️ [PR #7795](https://github.com/mailcow/mailcow-dockerized/pull/7795)
+
+### Full Changelog
+[https://github.com/mailcow/mailcow-dockerized/compare/2026-12...2026-12a](https://github.com/mailcow/mailcow-dockerized/compare/2026-12...2026-12a)
 
 ---
 
@@ -21,8 +41,6 @@ categories: ["Updates"]
 **Moohoo everyone!**
 
 The **2026-12 Update** brings **PHP 8.5**, **ACME settings in the UI** with **ECDSA certificates** and **Rspamd 4.3.2**. It also fixes several **security issues** in mailcow and ships security releases of SOGo, Nginx and Unbound.
-
-<!--more-->
 
 {{< admonition type=danger title="Backup" open=true >}}
 **Please create a [backup](https://docs.mailcow.email/backup_restore/b_n_r-backup/) before updating.**
