@@ -1,0 +1,9 @@
+{{- /* One card inside {{< wrapped >}}. Params: color (green|brown|blue|dark|orange|coral), kicker, big, title, span ("2": full row), cow ("true" shows the logo). Inner: Markdown. */ -}}
+{{- $color := .Get "color" | default "green" -}}
+<section class="wr-card wr-{{ $color }}{{ with .Get "span" }} wr-span{{ . }}{{ end }}">
+  {{- with .Get "kicker" }}<p class="wr-kicker">{{ . }}</p>{{ end }}
+  {{- with .Get "big" }}<p class="wr-big">{{ . }}</p>{{ end }}
+  {{- with .Get "title" }}<h3 class="wr-title">{{ . | $.Page.RenderString }}</h3>{{ end }}
+  {{- with .Inner }}<div class="wr-body">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}
+  {{- if eq (.Get "cow") "true" }}<img class="wr-cow" src="{{ site.Params.logo | relURL }}" alt="" width="92" height="88" loading="lazy">{{ end }}
+</section>

@@ -27,6 +27,7 @@ Project page and blog of [mailcow: dockerized](https://mailcow.email), built wit
 
   No year tags: the archive is sorted by date anyway.
 - Optional front matter: `featuredImage` (shown on the news cards and above the post), `description` (card text), `toc: false`.
+- **Author:** `author` is the name shown under the title. With `github: <GitHub user name>` the name links to the GitHub profile and the profile picture is shown next to it; without `author` the user name is shown. The picture is fetched from GitHub at build time and served from mailcow.email.
 - Boxes: `{{< admonition warning "Title" >}} … {{< /admonition >}}` with the types `note`, `info`, `tip`, `success`, `question`, `warning`, `danger`.
 
 ## Roadmap

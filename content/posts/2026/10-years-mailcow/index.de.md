@@ -2,7 +2,8 @@
 title: "🎂🐮 Happy Moothday: 10 Jahre mailcow"
 date: 2026-12-09T10:40:00+01:00
 draft: false
-author: The Infrastructure Company GmbH
+author: Lynn
+github: FreddleSpl0it
 description: "Am 9. Dezember 2016 ging der erste Commit von mailcow: dockerized online. Ein Blick zurück, das Jahr 2026 im Überblick, unser neuer Auftritt und was als Nächstes kommt."
 featuredImage: "featured.jpg"
 toc: true
@@ -121,4 +122,5 @@ mailcow ist Open Source und bleibt es. Dass das Projekt seit zehn Jahren wächst
 
 Auf die nächsten zehn Jahre! SMTP gibt es seit 1982. Es hat unzählige Todesprognosen überlebt und denkt nicht ans Aufhören. Wir auch nicht. Wir sehen uns zum 20.! Moo! 🐮
 
-Euer mailcow-Team von **The Infrastructure Company GmbH** (kurz **tinc**)
+Viele Grüße\
+Lynn ([@FreddleSpl0it](https://github.com/FreddleSpl0it))

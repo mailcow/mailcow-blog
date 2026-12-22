@@ -2,7 +2,8 @@
 title: "Von Microsoft 365 zu mailcow: Postfächer mit den neuen Sync-Jobs umziehen"
 date: 2026-11-24T09:00:00+01:00
 draft: false
-author: The Infrastructure Company GmbH
+author: Lynn
+github: FreddleSpl0it
 description: "Seit Update 2026-11 holen Sync-Jobs Postfächer per OAuth2 direkt aus Microsoft 365. Schritt für Schritt: App in Entra ID, Sync-Quelle, Sync-Jobs und Umstellung."
 keywords: ["Microsoft 365", "Exchange Online", "Migration", "Umzug", "imapsync", "OAuth2", "Sync-Jobs", "mailcow"]
 featuredImage: "/images/2026/November/m365-migration-sync-jobs.jpg"
@@ -106,4 +107,5 @@ Ihr wollt keinen eigenen Server betreiben? Mit [managed mailcow](https://cp.serv
 
 Viel Erfolg beim Umzug und happy mailing!
 
-Euer mailcow-Team von **The Infrastructure Company GmbH** (kurz **tinc**)
+Viele Grüße\
+Lynn ([@FreddleSpl0it](https://github.com/FreddleSpl0it))

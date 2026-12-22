@@ -36,6 +36,10 @@
 <link rel="preload" href="{{ "fonts/roboto-slab-v36-cyrillic_greek_latin-500.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if or (.HasShortcode "wrapped") (.HasShortcode "bars") }}
+{{ $wr := resources.Get "css/wrapped.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $wr.RelPermalink }}" integrity="{{ $wr.Data.Integrity }}">
+{{- end }}
 <script>
 (function () {
   var t = null;

@@ -28,7 +28,7 @@
       <div class="article-meta">
         <span>{{ partial "icon.html" "calendar" }}{{ partial "date.html" .Date }}</span>
         <span>{{ partial "icon.html" "clock" }}{{ i18n "minRead" .ReadingTime }}</span>
-        {{ with .Params.author }}<span>{{ partial "icon.html" "users" }}{{ with $.Params.authorLink }}<a href="{{ . }}">{{ $.Params.author }}</a>{{ else }}{{ . }}{{ end }}</span>{{ end }}
+        {{ with partial "author.html" . }}{{ $a := . }}<span>{{ with $a.avatar }}<img class="author-avatar" src="{{ .RelPermalink }}" width="32" height="32" alt="">{{ else }}{{ partial "icon.html" "users" }}{{ end }}{{ with $a.url }}<a href="{{ . }}" rel="author">{{ $a.name }}</a>{{ else }}{{ $a.name }}{{ end }}</span>{{ end }}
       </div>
       {{- end }}
     </div>

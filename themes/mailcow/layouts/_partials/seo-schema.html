@@ -26,7 +26,7 @@
   {{- if and $p.IsPage (eq $p.Section "posts") -}}
     {{- $mod := cond ($p.Lastmod.Before $p.Date) $p.Date $p.Lastmod -}}
     {{- $author := dict "@id" $orgID -}}
-    {{- with $p.Params.author }}{{ if ne . site.Params.copyright }}{{ $author = dict "@type" "Person" "name" . }}{{ with $p.Params.authorLink }}{{ $author = merge $author (dict "url" .) }}{{ end }}{{ end }}{{ end -}}
+    {{- with partial "author.html" $p }}{{ if ne .name site.Params.copyright }}{{ $author = dict "@type" "Person" "name" .name }}{{ with .url }}{{ $author = merge $author (dict "url" .) }}{{ end }}{{ with .avatar }}{{ $author = merge $author (dict "image" .Permalink) }}{{ end }}{{ end }}{{ end -}}
     {{- $art := dict "@type" "BlogPosting" "@id" (printf "%s#article" $p.Permalink) "headline" ($p.Title | truncate 110) "description" .description "image" (slice .image) "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" ($mod.Format "2006-01-02T15:04:05Z07:00") "author" $author "publisher" (dict "@id" $orgID) "inLanguage" site.Language.LanguageCode "mainEntityOfPage" $p.Permalink "isPartOf" (dict "@id" $siteID) "breadcrumb" (dict "@id" (printf "%s#breadcrumb" $p.Permalink)) -}}
     {{- with $p.Params.tags }}{{ $art = merge $art (dict "keywords" .) }}{{ end -}}
     {{- with $p.Params.categories }}{{ $art = merge $art (dict "articleSection" (index . 0)) }}{{ end -}}

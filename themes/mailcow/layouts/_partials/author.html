@@ -1,0 +1,16 @@
+{{- /* Author of a post from front matter: author (name) and github (GitHub user name: profile link and picture), or the older authorLink. Without author the GitHub user name is shown. Returns name, url and avatar, or an empty dict. */ -}}
+{{- $p := . -}}
+{{- $gh := $p.Params.github -}}
+{{- $r := dict -}}
+{{- with $gh -}}
+  {{- if not (findRE `^[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}$` (string .)) }}{{ errorf "%s: github must be a GitHub user name, got %q" $p.File.Path . }}{{ end -}}
+  {{- $r = dict "url" (printf "https://github.com/%s" .) "avatar" (partialCached "github-avatar.html" . .) -}}
+{{- else with $p.Params.authorLink -}}
+  {{- $r = dict "url" . -}}
+{{- end -}}
+{{- with $p.Params.author | default $gh -}}
+  {{- $r = merge $r (dict "name" .) -}}
+{{- else -}}
+  {{- $r = dict -}}
+{{- end -}}
+{{- return $r -}}
