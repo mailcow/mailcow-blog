@@ -2,7 +2,8 @@
 title: "From Microsoft 365 to mailcow: migrating mailboxes with the new sync jobs"
 date: 2026-11-24T09:00:00+01:00
 draft: false
-author: The Infrastructure Company GmbH
+author: Lynn
+github: FreddleSpl0it
 description: "Since update 2026-11, sync jobs fetch mailboxes from Microsoft 365 via OAuth2. Step by step: the Entra ID app, the sync source, the sync jobs and the switch-over."
 keywords: ["Microsoft 365", "Exchange Online", "migration", "imapsync", "OAuth2", "sync jobs", "mailcow"]
 featuredImage: "/images/2026/November/m365-migration-sync-jobs.jpg"
@@ -106,4 +107,5 @@ Don't want to run your own server? With [managed mailcow](https://cp.servercow.d
 
 Good luck with the move and happy mailing!
 
-Your mailcow Team from **The Infrastructure Company GmbH** (or shortly **tinc**)
+Cheers,\
+Lynn ([@FreddleSpl0it](https://github.com/FreddleSpl0it))

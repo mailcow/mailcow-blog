@@ -1,0 +1,43 @@
+{{- /* Bar chart. data="2017:602|2018:1084|…" (label:value), title, sub, note, unit (suffix after values),
+       label (accessible name when the chart shows no title of its own).
+       Columns by default; h="true" draws horizontal rows (e.g. inside a wrapped-card).
+       hl: labels drawn in the strong colour, comma-separated (columns default to the last label).
+       lbl: labels that always show their value (columns default to the first label and the maximum); the others show it on hover.
+       max: scale maximum, to put charts that are compared side by side on the same scale (default: the largest value).
+       extra: "label:value|…" stacked on top of those columns as a hatched segment (e.g. lines still waiting), explained by extra_note.
+       Inside a wrapped-card the chart takes the card's colours. Styles in assets/css/wrapped.css. */ -}}
+{{- $ex := dict -}}
+{{- range split (.Get "extra") "|" -}}{{ with trim . " " }}{{ $q := split . ":" }}{{ $ex = merge $ex (dict (trim (index $q 0) " ") (float (trim (index $q 1) " "))) }}{{ end }}{{- end -}}
+{{- $rows := slice -}}
+{{- $max := 0.0 -}}
+{{- range split (.Get "data") "|" -}}
+  {{- $p := split (trim . " ") ":" -}}
+  {{- $n := sub (len $p) 1 -}}
+  {{- $v := float (trim (index $p $n) " ") -}}
+  {{- $rows = $rows | append (dict "l" (trim (delimit (first $n $p) ":") " ") "v" $v) -}}
+  {{- $t := add $v (index $ex (trim (delimit (first $n $p) ":") " ") | default 0.0) -}}
+  {{- if gt $t $max }}{{ $max = $t }}{{ end -}}
+{{- end -}}
+{{- with .Get "max" }}{{ $max = float . }}{{ end -}}
+{{- if eq $max 0.0 }}{{ $max = 1.0 }}{{ end -}}
+{{- $h := eq (.Get "h") "true" -}}
+{{- $unit := .Get "unit" -}}
+{{- $hl := slice -}}
+{{- $lbl := slice -}}
+{{- with .Get "hl" }}{{ $hl = split . "," }}{{ else }}{{ if and (not $h) $rows }}{{ $hl = slice (index (last 1 $rows) 0).l }}{{ end }}{{ end -}}
+{{- with .Get "lbl" }}{{ $lbl = split . "," }}{{ else }}{{ if and (not $h) $rows }}{{ $lbl = slice (index $rows 0).l }}{{ range $rows }}{{ if eq .v $max }}{{ $lbl = $lbl | append .l }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $aria := slice -}}
+{{- $note := .Get "extra_note" -}}
+{{- range $rows }}{{ $e := index $ex .l }}{{ $aria = $aria | append (printf "%s: %s%s%s" .l (lang.FormatNumber 0 .v) $unit (cond (gt ($e | default 0.0) 0.0) (printf " + %s %s" (lang.FormatNumber 0 ($e | default 0.0)) $note) "")) }}{{ end -}}
+<figure class="bars{{ if $h }} bars-h{{ end }}" role="img" aria-label="{{ with or (.Get "title") (.Get "label") }}{{ . }}. {{ end }}{{ delimit $aria ", " }}">
+{{- if or (.Get "title") (.Get "sub") }}<figcaption>{{ with .Get "title" }}<span class="bars-t">{{ . }}</span>{{ end }}{{ with .Get "sub" }}<span class="bars-s">{{ . }}</span>{{ end }}</figcaption>{{ end -}}
+{{- if $h -}}
+{{- range $rows }}<div class="bars-row{{ if in $hl .l }} hl{{ end }}"><span>{{ .l }}</span><span class="bars-track"><span class="bars-hb" style="{{ printf "--w:%.1f%%" (div (mul .v 80.0) $max) | safeCSS }}"></span><span class="bars-v">{{ lang.FormatNumber 0 .v }}{{ $unit }}</span></span></div>{{ end -}}
+{{- else -}}
+<div class="bars-plot">
+{{- range $rows }}{{ $e := index $ex .l | default 0.0 }}<div class="bars-col{{ if in $hl .l }} hl{{ end }}{{ if in $lbl .l }} lbl{{ end }}{{ if gt $e 0.0 }} ex{{ end }}" style="{{ printf "--h:%.2f%%;--e:%.2f%%" (div (mul .v 100.0) $max) (div (mul $e 100.0) $max) | safeCSS }}"><span class="bars-v">{{ lang.FormatNumber 0 .v }}{{ $unit }}{{ if gt $e 0.0 }} + {{ lang.FormatNumber 0 $e }}{{ end }}</span>{{ if gt $e 0.0 }}<span class="bars-ex"></span>{{ end }}<span class="bars-bar"></span></div>{{ end -}}
+</div><div class="bars-x">{{ range $rows }}<span>{{ replaceRE `^20(\d\d)$` "’$1" .l }}</span>{{ end }}</div>
+{{- end -}}
+{{- if and $ex $note (not $h) }}<p class="bars-n bars-key"><span class="bars-sw"></span>{{ $note }}</p>{{ end -}}
+{{- with .Get "note" }}<p class="bars-n">{{ . }}</p>{{ end -}}
+</figure>

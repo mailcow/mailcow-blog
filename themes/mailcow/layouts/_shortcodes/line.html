@@ -1,0 +1,55 @@
+{{- /* Line chart over time. data="2018-07-24:1078|…" (date:value), title, sub, note, unit (suffix after values),
+       label (accessible name when the chart shows no title of its own).
+       x follows the dates, y starts at 0. from: date from which the line is drawn in the strong colour.
+       lbl: dates that always show their value (default: first and last); the others show it on hover.
+       Shares colours and caption styles with {{< bars >}}; inside a wrapped-card it takes the card's colours. Styles in assets/css/wrapped.css. */ -}}
+{{- $pts := slice -}}
+{{- $max := 0.0 -}}
+{{- range split (.Get "data") "|" -}}
+  {{- $p := split (trim . " ") ":" -}}
+  {{- $d := trim (index $p 0) " " -}}
+  {{- $v := float (trim (index $p 1) " ") -}}
+  {{- $pts = $pts | append (dict "d" $d "t" (time.AsTime $d).Unix "v" $v) -}}
+  {{- if gt $v $max }}{{ $max = $v }}{{ end -}}
+{{- end -}}
+{{- if eq $max 0.0 }}{{ $max = 1.0 }}{{ end -}}
+{{- $first := index $pts 0 -}}
+{{- $last := index (last 1 $pts) 0 -}}
+{{- $span := float (sub $last.t $first.t) -}}
+{{- if eq $span 0.0 }}{{ $span = 1.0 }}{{ end -}}
+{{- $from := 0 -}}
+{{- with .Get "from" }}{{ $from = (time.AsTime .).Unix }}{{ end -}}
+{{- $lbl := slice $first.d $last.d -}}
+{{- with .Get "lbl" }}{{ $lbl = split . "," }}{{ end -}}
+{{- $unit := .Get "unit" -}}
+{{- $all := slice -}}
+{{- $hi := slice -}}
+{{- $marks := slice -}}
+{{- $aria := slice -}}
+{{- range $i, $p := $pts -}}
+  {{- $x := div (mul (float (sub $p.t $first.t)) 100.0) $span -}}
+  {{- $y := div (mul $p.v 100.0) $max -}}
+  {{- $xy := printf "%.2f,%.2f" $x (sub 100.0 $y) -}}
+  {{- $all = $all | append $xy -}}
+  {{- if and $from (ge $p.t $from) }}{{ $hi = $hi | append $xy }}{{ end -}}
+  {{- $when := (time.AsTime $p.d) | time.Format "January 2006" -}}
+  {{- $marks = $marks | append (dict "x" $x "y" $y "v" $p.v "lbl" (in $lbl $p.d) "edge" (cond (eq $i 0) " first" (cond (eq $i (sub (len $pts) 1)) " last" "")) "when" $when) -}}
+  {{- $aria = $aria | append (printf "%s: %s%s" $when (lang.FormatNumber 0 $p.v) $unit) -}}
+{{- end -}}
+<figure class="bars line" role="img" aria-label="{{ with or (.Get "title") (.Get "label") }}{{ . }}. {{ end }}{{ delimit $aria ", " }}">
+{{- if or (.Get "title") (.Get "sub") }}<figcaption>{{ with .Get "title" }}<span class="bars-t">{{ . }}</span>{{ end }}{{ with .Get "sub" }}<span class="bars-s">{{ . }}</span>{{ end }}</figcaption>{{ end -}}
+<div class="line-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<polygon class="line-area" points="0,100 {{ delimit $all " " }} 100,100"/>
+<polyline class="line-l" points="{{ delimit $all " " }}" vector-effect="non-scaling-stroke"/>
+{{- with $hi }}<polyline class="line-l hl" points="{{ delimit . " " }}" vector-effect="non-scaling-stroke"/>{{ end -}}
+</svg>
+{{- range $marks }}<span class="line-pt{{ if .lbl }} lbl{{ end }}{{ .edge }}" style="{{ printf "--x:%.2f%%;--y:%.2f%%" .x .y | safeCSS }}" title="{{ .when }}: {{ lang.FormatNumber 0 .v }}{{ $unit }}"><span class="line-v">{{ lang.FormatNumber 0 .v }}{{ $unit }}</span></span>{{ end -}}
+</div>
+<div class="line-x">
+{{- range seq (add (int ((time.AsTime $first.d).Format "2006")) 1) (int ((time.AsTime $last.d).Format "2006")) -}}
+  {{- $t := (time.AsTime (printf "%d-01-01" .)).Unix -}}
+  <span style="{{ printf "--x:%.2f%%" (div (mul (float (sub $t $first.t)) 100.0) $span) | safeCSS }}">{{ printf "’%02d" (mod . 100) }}</span>
+{{- end -}}
+</div>
+{{- with .Get "note" }}<p class="bars-n">{{ . }}</p>{{ end -}}
+</figure>

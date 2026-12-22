@@ -2,7 +2,8 @@
 title: "🎂🐮 Happy Moothday: 10 years of mailcow"
 date: 2026-12-09T10:40:00+01:00
 draft: false
-author: The Infrastructure Company GmbH
+author: Lynn
+github: FreddleSpl0it
 description: "On 9 December 2016 the first commit of mailcow: dockerized went online. A look back, 2026 at a glance, our new look and what comes next."
 featuredImage: "featured.jpg"
 toc: true
@@ -121,4 +122,5 @@ mailcow is open source and will stay that way. The project has grown for ten yea
 
 Here's to the next ten years! SMTP has been around since 1982, survived countless predictions of its death, and still refuses to retire. So neither do we. See you at the 20th! Moo! 🐮
 
-Your mailcow Team from **The Infrastructure Company GmbH** (or shortly **tinc**)
+Cheers,\
+Lynn ([@FreddleSpl0it](https://github.com/FreddleSpl0it))

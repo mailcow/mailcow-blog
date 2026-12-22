@@ -1,0 +1,13 @@
+{{- /* Profile picture of a GitHub user, fetched at build time and served from this site, so readers never load it from GitHub. Context: user name. Returns a 64px image or "". */ -}}
+{{- $user := . -}}
+{{- $img := "" -}}
+{{- with try (resources.GetRemote (printf "https://github.com/%s.png?size=128" $user)) -}}
+  {{- with .Err -}}
+    {{- warnf "GitHub avatar of %s: %s" $user . -}}
+  {{- else with .Value -}}
+    {{- $img = .Fill "64x64 webp" -}}
+  {{- else -}}
+    {{- warnf "GitHub avatar of %s: user not found" $user -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}
