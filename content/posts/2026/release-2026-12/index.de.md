@@ -1,6 +1,6 @@
 ---
 title: "🎄🐮 Moocember 2026 | Feature & Security Update: PHP 8.5, ECDSA Certificates & Rspamd 4.3.2"
-date: 2026-12-17T17:16:00+01:00
+date: 2026-12-28T16:12:00+01:00
 draft: false
 
 author: The Infrastructure Company GmbH
@@ -8,19 +8,106 @@ toc: true
 
 license: ""
 
-description: "2026-12a bringt PHP 8.5.14. 2026-12: PHP 8.5, ACME-Einstellungen in der UI mit ECDSA-Zertifikaten, Rspamd 4.3.2 und Sicherheitsfixes in mailcow, SOGo, Nginx und Unbound."
-keywords: ["mailcow", "2026-12a", "2026-12", "PHP 8.5.14", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.14"]
+description: "Kritisches Sicherheitsupdate: 2026-12b schließt eine Lücke in SOGo, die ohne Login Zugriff auf alle Postfächer gibt. Bitte jetzt aktualisieren."
+keywords: ["mailcow", "2026-12b", "2026-12a", "2026-12", "PHP 8.5.14", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.14"]
 
 tags: ["Security", "Major", "PHP", "Rspamd", "SOGo", "Nginx", "Unbound"]
 categories: ["Updates"]
 
 ---
 
+## 2026-12b (Veröffentlichung: 28. Dezember 2026)
+
+Dieses Revisions-Update schließt eine **kritische Sicherheitslücke in SOGo**. Damit kann jeder ohne Login Dateien des SOGo-Containers lesen und so auf alle Postfächer zugreifen. Betroffen sind alle Installationen mit aktivem SOGo (Standard), und uns liegen Meldungen vor, dass die Lücke bereits ausgenutzt wird. **Bitte aktualisiert jetzt.**
+
+<!--more-->
+
+{{< admonition type=danger title="Kritisches Sicherheitsupdate" open=true >}}
+**Bitte aktualisiert eure mailcow sofort.**
+Der Fix ist seit mehr als drei Wochen öffentlich im Quellcode von SOGo, ein SOGo-Release damit gibt es aber noch nicht. Scanner können das leicht aufgreifen, deshalb haben wir den Fix selbst in unser SOGo-Image übernommen.
+
+Wer `DOVECOT_MASTER_PASS` in der `mailcow.conf` gesetzt hat, ändert das Passwort nach dem Update.
+{{< /admonition >}}
+
+Das Update enthält außerdem weitere Sicherheitsfixes in mailcow. Details folgen als Security Advisories.
+
+### Ihr könnt gerade nicht aktualisieren?
+
+Nutzt einen dieser Workarounds und führt danach `docker compose restart` aus:
+
+* `SKIP_SOGO=y` in der `mailcow.conf` setzen und `docker compose up -d` ausführen. Damit sind Webmail, CalDAV/CardDAV und ActiveSync abgeschaltet.
+* Oder `data/conf/nginx/site.sogo-workaround.custom` mit diesen Zeilen anlegen:
+
+```nginx
+if ($request_uri ~* "^[^?]*(\x5c|%5c|%255c|%00)") { return 403; }
+if ($request_uri ~* "^[^?]*(/|%2f|%252f)(\.|%2e|%252e){2}(/|%2f|%252f|;|\?|$)") { return 403; }
+if ($request_uri ~* "^/*[^/?]*(%2f|%252f)") { return 403; }
+```
+
+Danke an @TeamAggroDEV für die Meldung und die nginx-Regeln.
+
+### Gut zu wissen
+
+* Beim Löschen einer Domain werden jetzt auch ihr DKIM-Schlüssel, ihre BCC-Maps und ihre Alias-Domains gelöscht. Legt ihr die Domain neu an oder macht ihr sie zu einer Alias-Domain, entsteht ein neuer DKIM-Schlüssel: Passt dann den DNS-Eintrag an.
+* `backup_and_restore.sh` endet mit Exit-Code 1 und behält alte Backups, wenn ein Teil des Backups fehlschlägt.
+* JSON-Anfragen an die API brauchen den Content-Type `application/json`.
+
+### Updates & Security
+
+* [SOGo][Dovecot] Apply SOPE fixes and restrict the internal master login by @FreddleSpl0it ➡️ [PR #7866](https://github.com/mailcow/mailcow-dockerized/pull/7866)
+* [Web][Rspamd] Security fixes by @FreddleSpl0it ➡️ [PR #7863](https://github.com/mailcow/mailcow-dockerized/pull/7863)
+* [Web] Do not hand out quarantine tokens to read-only API keys by @FreddleSpl0it ➡️ [PR #7864](https://github.com/mailcow/mailcow-dockerized/pull/7864)
+* [Postfix] Anchor the mailcow.local exception on port 588 by @FreddleSpl0it ➡️ [PR #7865](https://github.com/mailcow/mailcow-dockerized/pull/7865)
+* Update dependency phpredis/phpredis to v6.4.0 by @renovate[bot] ➡️ [PR #7825](https://github.com/mailcow/mailcow-dockerized/pull/7825)
+* Update dependency php/pecl-mail-mailparse to v3.2.3 by @renovate[bot] ➡️ [PR #7820](https://github.com/mailcow/mailcow-dockerized/pull/7820)
+* Update dependency krakjoe/apcu to v5.2.0 by @renovate[bot] ➡️ [PR #7812](https://github.com/mailcow/mailcow-dockerized/pull/7812)
+* [PHP] Bump the image tag to 8.5.14-2 by @FreddleSpl0it ➡️ [Commit f9324ee](https://github.com/mailcow/mailcow-dockerized/commit/f9324ee6e0c9f6407eb1fbb6a4179a277546fa0d)
+* Update devops-infra/action-pull-request action to v1.4.2 by @renovate[bot] ➡️ [PR #7822](https://github.com/mailcow/mailcow-dockerized/pull/7822)
+
+### Features
+
+* [ACME] Generate new ECDSA keys on P-384 instead of P-256 by @apio-sys ➡️ [PR #7805](https://github.com/mailcow/mailcow-dockerized/pull/7805)
+* [Web] Edit the description of spam aliases by @FreddleSpl0it ➡️ [PR #7831](https://github.com/mailcow/mailcow-dockerized/pull/7831)
+* [Web] Redirect /.well-known/change-password to the password settings by @FreddleSpl0it ➡️ [PR #7829](https://github.com/mailcow/mailcow-dockerized/pull/7829)
+* [Watchdog] Report certificates relative to their lifetime by @FreddleSpl0it ➡️ [PR #7843](https://github.com/mailcow/mailcow-dockerized/pull/7843)
+* [Scripts] Make the host key check of the cold standby configurable by @FreddleSpl0it ➡️ [PR #7846](https://github.com/mailcow/mailcow-dockerized/pull/7846)
+
+### Bug Fixes
+
+* [Web] Use the selected template for mailboxes added by domain admins by @FreddleSpl0it ➡️ [PR #7868](https://github.com/mailcow/mailcow-dockerized/pull/7868)
+* [Web] Show every alert type after an action by @FreddleSpl0it ➡️ [PR #7827](https://github.com/mailcow/mailcow-dockerized/pull/7827)
+* [Web] Delete the DKIM key together with its domain by @FreddleSpl0it ➡️ [PR #7828](https://github.com/mailcow/mailcow-dockerized/pull/7828)
+* [Web] Delete the BCC maps of a domain together with the domain by @FreddleSpl0it ➡️ [PR #7841](https://github.com/mailcow/mailcow-dockerized/pull/7841)
+* [Web] Delete the alias domains of a domain together with the domain by @FreddleSpl0it ➡️ [PR #7842](https://github.com/mailcow/mailcow-dockerized/pull/7842)
+* [Web] Accept IDN domains in the login name by @FreddleSpl0it ➡️ [PR #7840](https://github.com/mailcow/mailcow-dockerized/pull/7840)
+* [Web] Show newest spam aliases first by @FreddleSpl0it ➡️ [PR #7832](https://github.com/mailcow/mailcow-dockerized/pull/7832)
+* [Web] Show the app password hint in the 2FA setup dialogs by @FreddleSpl0it ➡️ [PR #7833](https://github.com/mailcow/mailcow-dockerized/pull/7833)
+* [Web] Show the password rules on the password reset page by @FreddleSpl0it ➡️ [PR #7834](https://github.com/mailcow/mailcow-dockerized/pull/7834)
+* [Web] Ask for the email address on the password reset page by @FreddleSpl0it ➡️ [PR #7835](https://github.com/mailcow/mailcow-dockerized/pull/7835)
+* [Web] Translate the hint for hidden DKIM private keys by @FreddleSpl0it ➡️ [PR #7837](https://github.com/mailcow/mailcow-dockerized/pull/7837)
+* [Web] Show the unlimited quota hint only with the permission for it by @FreddleSpl0it ➡️ [PR #7838](https://github.com/mailcow/mailcow-dockerized/pull/7838)
+* [API] Return the address of a new spam alias by @FreddleSpl0it ➡️ [PR #7830](https://github.com/mailcow/mailcow-dockerized/pull/7830)
+* [API] Set the password recovery email when adding a mailbox by @FreddleSpl0it ➡️ [PR #7839](https://github.com/mailcow/mailcow-dockerized/pull/7839)
+* [Rspamd] Fix footer.php returning 500 when no footer applies by @mhupfauer ➡️ [PR #7814](https://github.com/mailcow/mailcow-dockerized/pull/7814)
+* [Helper] Rotate old backups only after a successful backup by @FreddleSpl0it ➡️ [PR #7836](https://github.com/mailcow/mailcow-dockerized/pull/7836)
+* [ACME] Log why the HTTP validation failed by @FreddleSpl0it ➡️ [PR #7845](https://github.com/mailcow/mailcow-dockerized/pull/7845)
+* [Netfilter][Watchdog] Query WHOIS with the address that caused a network ban by @gitterdoneplease ➡️ [PR #7745](https://github.com/mailcow/mailcow-dockerized/pull/7745)
+* [Netfilter] Add tests for the ban source addresses by @FreddleSpl0it ➡️ [PR #7844](https://github.com/mailcow/mailcow-dockerized/pull/7844)
+
+### Translations
+
+* [Web] Complete Swedish translation (sv-se) lang.sv-se.json by @0xNorin ➡️ [PR #7808](https://github.com/mailcow/mailcow-dockerized/pull/7808)
+* Translations update from Weblate by @milkmaker ➡️ [PR #7819](https://github.com/mailcow/mailcow-dockerized/pull/7819)
+* Translations update from Weblate by @milkmaker ➡️ [PR #7847](https://github.com/mailcow/mailcow-dockerized/pull/7847)
+
+### Full Changelog
+[https://github.com/mailcow/mailcow-dockerized/compare/2026-12a...2026-12b](https://github.com/mailcow/mailcow-dockerized/compare/2026-12a...2026-12b)
+
+---
+
 ## 2026-12a (Veröffentlichung: 17. Dezember 2026)
 
 Dieses Revisions-Update aktualisiert **PHP auf 8.5.14** und behebt damit mehrere **Sicherheitslücken** in PHP. Die als kritisch eingestuften Lücken betreffen mailcow in der Standardkonfiguration nicht (sie setzen Apache mod_php, den OPcache-JIT, den Datenbank-Zeichensatz gb18030 oder `mail()` mit zusätzlichen Parametern voraus), **wir empfehlen das Update trotzdem zeitnah**. Außerdem behebt es eine leere Seite nach dem Login mit Yubico OTP.
-
-<!--more-->
 
 ### Updates & Security
 
