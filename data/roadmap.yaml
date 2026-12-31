@@ -2,7 +2,7 @@
 # status: planned | progress | nightly | released
 # release, issue, pr, docs and area (released items) are optional
 
-updated: "2026-12-16"
+updated: "2026-12-31"
 
 items:
   - status: progress
@@ -10,11 +10,6 @@ items:
     description:
       en: Move the IMAP and POP3 server to Dovecot 2.4.
       de: Umstieg des IMAP- und POP3-Servers auf Dovecot 2.4.
-  - status: progress
-    title: { en: Post-quantum TLS for mail, de: Post-Quanten-TLS für Mail }
-    description:
-      en: Hybrid post-quantum key exchange (X25519MLKEM768) for SMTP, IMAP and POP3, as nginx already does for HTTPS.
-      de: Hybrider Post-Quanten-Schlüsselaustausch (X25519MLKEM768) für SMTP, IMAP und POP3, wie bei nginx für HTTPS schon jetzt.
   - status: planned
     title: { en: MariaDB 11, de: MariaDB 11 }
     description:
@@ -38,15 +33,10 @@ items:
       de: Alle ein- und ausgehenden Mails per Journal an ein externes Archiv wie Piler übergeben.
 
   - status: progress
-    title: { en: External database, de: Externe Datenbank anbindbar }
+    title: { en: External services, de: Externe Dienste anbindbar }
     description:
-      en: Use an existing MariaDB or MySQL server instead of the bundled container.
-      de: Einen vorhandenen MariaDB- oder MySQL-Server statt des mitgelieferten Containers nutzen.
-  - status: planned
-    title: { en: External ClamAV, de: Externer ClamAV anbindbar }
-    description:
-      en: Connect an existing ClamAV instead of the bundled one.
-      de: Einen vorhandenen ClamAV statt des mitgelieferten anbinden.
+      en: Use an existing database, Redis, memcached or ClamAV server instead of the bundled container.
+      de: Vorhandene Server für Datenbank, Redis, memcached oder ClamAV statt der mitgelieferten Container nutzen.
   - status: progress
     title: { en: Compose profiles instead of SKIP_*, de: Compose-Profiles statt SKIP_* }
     description:
@@ -76,12 +66,28 @@ items:
       de: Wer darf wohin senden und von wo empfangen, pro Postfach, Gruppe oder Domain mit Erlaubt- und Sperrlisten.
 
   - status: progress
-    title: { en: Cluster with shared FS (Commercial Feature), de: Cluster mit Shared FS (kommerzielles Feature) }
+    title: { en: Active/passive cluster, de: Aktiv/Passiv-Cluster }
     description:
-      en: Several nodes instead of a single machine.
-      de: Mehrere Knoten statt einer Maschine.
+      en: Two mailcow servers, one of them is active. If it fails, the other one takes over.
+      de: Zwei mailcow-Server, einer davon ist aktiv. Fällt er aus, übernimmt der andere.
+  - status: planned
+    title: { en: Scalable cluster (Commercial Feature), de: Skalierbarer Cluster (kommerzielles Feature) }
+    description:
+      en: Several active nodes share the load.
+      de: Mehrere aktive Knoten teilen sich die Last.
 
   # Recently released
+  - status: released
+    area: Postfix
+    release: "2026-12c"
+    title:
+      en: Post-quantum TLS for mail
+      de: Post-Quanten-TLS für Mail
+    description:
+      en: SMTP prefers the hybrid key exchange X25519MLKEM768, like HTTPS, IMAP and POP3 already do.
+      de: SMTP bevorzugt den hybriden Schlüsselaustausch X25519MLKEM768, wie HTTPS, IMAP und POP3 schon jetzt.
+    issue: 7178
+    pr: 7873
   - status: released
     area: ACME
     release: "2026-12"
