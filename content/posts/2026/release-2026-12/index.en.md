@@ -1,6 +1,6 @@
 ---
 title: "🎄🐮 Moocember 2026 | Feature & Security Update: PHP 8.5, ECDSA Certificates & Rspamd 4.3.2"
-date: 2026-12-28T16:12:00+01:00
+date: 2026-12-31T09:00:00+01:00
 draft: false
 
 author: The Infrastructure Company GmbH
@@ -8,19 +8,72 @@ toc: true
 
 license: ""
 
-description: "Critical security update: 2026-12b closes a vulnerability in SOGo that gives access to all mailboxes without a login. Please update now."
-keywords: ["mailcow", "2026-12b", "2026-12a", "2026-12", "PHP 8.5.14", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.14"]
+description: "2026-12c brings SOGo 5.12.15 with further security fixes, new images with current base systems and post-quantum key exchange for SMTP."
+keywords: ["mailcow", "2026-12c", "2026-12b", "2026-12a", "2026-12", "PHP 8.5.14", "PHP 8.5", "ECDSA", "ACME", "Rspamd 4.3.2", "SOGo 5.12.15", "Post-Quantum"]
 
 tags: ["Security", "Major", "PHP", "Rspamd", "SOGo", "Nginx", "Unbound"]
 categories: ["Updates"]
 
 ---
 
+## 2026-12c (Release: 31st December 2026)
+
+This revision update brings SOGo 5.12.15, which closes further security vulnerabilities, new images with current base systems and post-quantum key exchange for SMTP.
+
+<!--more-->
+
+### Good to know
+
+* All mailcow images are new and contain the latest security updates of their base systems. The update downloads all of them.
+* Calendars and address books that are shared with all users are only visible within the own domain and the domains in `SOGoDomainsVisibility`. The same applies to public events, which all users of the server could read by default until now.
+* SOGo shows a warning if the update or cancellation of an event was not sent by its organizer. All changes are listed in the [SOGo release notes](https://github.com/Alinto/sogo/releases/tag/SOGo-5.12.15). The known issue with HTML signatures mentioned there is already fixed in our image.
+* SMTP now prefers the hybrid post-quantum key exchange X25519MLKEM768, like HTTPS, IMAP and POP3 already do. Mails between servers that support it are protected against being recorded today and decrypted later. Own settings in `extra.cf` still win.
+
+### Not ready for 2027-01? Stay on 2026-12c
+
+2027-01 will be a bigger update. If you want to wait with it, switch to the legacy branch: it stays on 2026-12c and gets security updates until 31 July 2027.
+
+* Switch with `./update.sh --legacy`, go back to the regular updates with `./update.sh --stable`.
+* Switch before you update to 2027-01, there is no way back afterwards. Automatic updates with `--force` do not ask.
+* Already on the old legacy branch (2025-02)? Your next update installs 2026-12c.
+
+### Updates & Security
+
+* [SOGo] Update to 5.12.15 by @FreddleSpl0it ➡️ [PR #7887](https://github.com/mailcow/mailcow-dockerized/pull/7887)
+* [Images] Upgrade base packages, build SOGo on trixie, verify downloads by @FreddleSpl0it ➡️ [PR #7799](https://github.com/mailcow/mailcow-dockerized/pull/7799)
+* [Compose] Pin ofelia to 0.3.23 by @FreddleSpl0it ➡️ [PR #7896](https://github.com/mailcow/mailcow-dockerized/pull/7896)
+
+### Features
+
+* [Postfix] Prefer hybrid post-quantum key exchange X25519MLKEM768 by @FreddleSpl0it ➡️ [PR #7873](https://github.com/mailcow/mailcow-dockerized/pull/7873)
+* [Update] Raise the legacy branch to 2026-12c by @FreddleSpl0it ➡️ [PR #7889](https://github.com/mailcow/mailcow-dockerized/pull/7889)
+* [Ofelia] Stagger scheduled jobs to reduce peak memory usage by @mfuryto ➡️ [PR #7861](https://github.com/mailcow/mailcow-dockerized/pull/7861)
+
+### Bug Fixes
+
+* [Update] Keep local changes when switching back to stable by @FreddleSpl0it ➡️ [PR #7895](https://github.com/mailcow/mailcow-dockerized/pull/7895)
+* [Scripts] Detect the Compose version when generating mailcow.conf by @MAGICCC ➡️ [PR #7872](https://github.com/mailcow/mailcow-dockerized/pull/7872)
+* [Ofelia] Register jobs for stopped Compose services at startup by @mfuryto ➡️ [PR #7880](https://github.com/mailcow/mailcow-dockerized/pull/7880)
+* Fix initial DKIM row visibility with Bootstrap 5 by @pi0n00r ➡️ [PR #7689](https://github.com/mailcow/mailcow-dockerized/pull/7689)
+* [Update] Check for root privileges before running git commands by @MrNullingo ➡️ [PR #7851](https://github.com/mailcow/mailcow-dockerized/pull/7851)
+
+### Translations
+
+* [Web] Complete Turkish translation (tr-tr) by @ceceys ➡️ [PR #7881](https://github.com/mailcow/mailcow-dockerized/pull/7881)
+* [Web] Updated lang.de-de.json by @milkmaker ➡️ [PR #7886](https://github.com/mailcow/mailcow-dockerized/pull/7886)
+* [Web] Updated lang.nb-no.json by @milkmaker ➡️ [PR #7879](https://github.com/mailcow/mailcow-dockerized/pull/7879)
+* [Web] Updated lang.nb-no.json by @milkmaker ➡️ [PR #7884](https://github.com/mailcow/mailcow-dockerized/pull/7884)
+* Translations update from Weblate by @milkmaker ➡️ [PR #7869](https://github.com/mailcow/mailcow-dockerized/pull/7869)
+* Translations update from Weblate by @milkmaker ➡️ [PR #7870](https://github.com/mailcow/mailcow-dockerized/pull/7870)
+
+### Full Changelog
+[https://github.com/mailcow/mailcow-dockerized/compare/2026-12b...2026-12c](https://github.com/mailcow/mailcow-dockerized/compare/2026-12b...2026-12c)
+
+---
+
 ## 2026-12b (Release: 28th December 2026)
 
 This revision update closes a **critical security vulnerability in SOGo**. It lets anyone read files of the SOGo container without a login, and with them get access to every mailbox. All installations with SOGo enabled (the default) are affected, and we have reports that it is already being exploited. **Please update now.**
-
-<!--more-->
 
 {{< admonition type=danger title="Critical security update" open=true >}}
 **Please update your mailcow right away.**
